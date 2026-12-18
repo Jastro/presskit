@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Mud 0.0.3.0: Midas Mohn</title>
+  <meta name="description" content="Modern Mud 0.0.3.0: Veralam y la ciudad de Midas Mohn, las clases rehechas, sellos raciales, retratos nuevos, juegos de taberna y una interfaz que se juega con el teclado.">
+  <meta property="og:title" content="Modern Mud 0.0.3.0: Midas Mohn">
+  <meta property="og:description" content="Una isla nueva, más de 750 salas, más de 100 misiones y más de 70 secretos.">
+  <meta property="og:image" content="assets/030/gate_towers.jpg">
+  <meta name="theme-color" content="#0c0a0b">
+  <link rel="icon" href="assets/gods/sigil_aelis.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/030/gate_towers.jpg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="update.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="update-page">
+  <a class="skip-link" href="#main" data-t="skip">Ir al contenido</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <nav class="topbar" aria-label="Secciones">
+    <a class="topbar-brand" href="index.html">Modern Mud</a>
+    <ul>
+      <li><a href="index.html" data-t="nav_back">Press kit</a></li>
+      <li><a href="changelog.html" data-t="nav_changelog">Registro de cambios</a></li>
+    </ul>
+    <a class="btn btn-gold btn-sm" href="https://store.steampowered.com/app/3513750/Modern_Mud/" target="_blank" rel="noopener" data-t="play">Juega gratis</a>
+  </nav>
+
+  <main id="main">
+    <!-- Hero: the sea gate of Midas Mohn, as the arrival scene shows it. -->
+    <header class="hero up-hero">
+      <div class="up-hero-art" aria-hidden="true"></div>
+      <div class="up-hero-shade" aria-hidden="true"></div>
+      <div class="wrap up-hero-inner">
+        <div class="up-langs" role="group" aria-label="Idioma" data-t-label="lang_label" id="langs"></div>
+        <p class="hero-kicker up-kicker" data-t="hero_kicker">Actualización 0.0.3.0</p>
+        <h1 class="up-title" data-t="hero_title">Midas Mohn</h1>
+        <p class="up-lead" data-t="hero_lead"></p>
+        <ul class="up-stats" role="list">
+          <li><strong>+750</strong><span data-t="stat_rooms"></span></li>
+          <li><strong>+100</strong><span data-t="stat_quests"></span></li>
+          <li><strong>+100</strong><span data-t="stat_npcs"></span></li>
+          <li><strong>+70</strong><span data-t="stat_secrets"></span></li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- 1. The island -->
+    <section class="chapter up-sec" id="veralam">
+      <div class="chapter-art" style="--art: url('assets/030/landing_pier.jpg')" aria-hidden="true"></div>
+      <div class="wrap chapter-grid">
+        <div class="chapter-text">
+          <p class="chapter-num reveal" data-t="isle_kicker"></p>
+          <h2 class="reveal" data-t="isle_title"></h2>
+          <p class="reveal" data-t="isle_p1"></p>
+          <p class="reveal" data-t="isle_p2"></p>
+          <ul class="up-ticks reveal" role="list">
+            <li data-t="isle_li1"></li>
+            <li data-t="isle_li2"></li>
+            <li data-t="isle_li3"></li>
+            <li data-t="isle_li4"></li>
+          </ul>
+        </div>
+        <figure class="up-map reveal">
+          <a href="assets/030/veralam_map.png" data-lightbox><img src="assets/030/veralam_map.png" alt="Veralam en el mapa del mundo en relieve" width="848" height="888" loading="lazy"></a>
+        </figure>
+      </div>
+      <div class="wrap up-strip reveal">
+        <a href="assets/030/ronda_wide.jpg" data-lightbox><img src="assets/030/ronda_wide.jpg" alt="Los tejados de Midas Mohn" loading="lazy"></a>
+        <a href="assets/030/crowd.jpg" data-lightbox><img src="assets/030/crowd.jpg" alt="El mercado de Midas" loading="lazy"></a>
+        <a href="assets/030/outside_far.jpg" data-lightbox><img src="assets/030/outside_far.jpg" alt="La vega, fuera de las murallas" loading="lazy"></a>
+        <a href="assets/030/wall_fall.jpg" data-lightbox><img src="assets/030/wall_fall.jpg" alt="La muralla de Midas" loading="lazy"></a>
+      </div>
+    </section>
+
+    <!-- 2. The interface -->
+    <section class="chapter chapter--flip up-sec up-ui" id="interfaz">
+      <div class="wrap chapter-grid">
+        <div class="chapter-text">
+          <p class="chapter-num reveal" data-t="ui_kicker"></p>
+          <h2 class="reveal" data-t="ui_title"></h2>
+          <p class="reveal" data-t="ui_p1"></p>
+          <p class="reveal" data-t="ui_p2"></p>
+          <p class="reveal" data-t="ui_p3"></p>
+        </div>
+        <div class="up-themes reveal">
+          <div class="up-screen" data-theme-screen>
+            <img src="assets/030/ui_theme_classic.jpg" alt="" data-theme="classic" class="is-on">
+            <img src="assets/030/ui_theme_night.jpg" alt="" data-theme="night" loading="lazy">
+            <img src="assets/030/ui_theme_contrast.jpg" alt="" data-theme="contrast" loading="lazy">
+            <img src="assets/030/ui_theme_terminal.jpg" alt="" data-theme="terminal" loading="lazy">
+          </div>
+          <div class="up-tabs" role="group" aria-label="Temas">
+            <button type="button" aria-pressed="true" data-pick="classic" data-t="theme_classic">Clásico</button>
+            <button type="button" aria-pressed="false" data-pick="night" data-t="theme_night">Noche</button>
+            <button type="button" aria-pressed="false" data-pick="contrast" data-t="theme_contrast">Alto contraste</button>
+            <button type="button" aria-pressed="false" data-pick="terminal" data-t="theme_terminal">Terminal</button>
+          </div>
+        </div>
+      </div>
+      <div class="wrap up-wide reveal">
+        <a href="assets/030/ui_edit_1920x1080.jpg" data-lightbox><img src="assets/030/ui_edit_1920x1080.jpg" alt="" data-t-alt="ui_dock_label" loading="lazy"></a>
+        <p class="up-keys" aria-hidden="true"><kbd>Alt</kbd> + <kbd>D</kbd></p>
+      </div>
+    </section>
+
+    <!-- 3. Classes -->
+    <section class="chapter up-sec" id="clases">
+      <div class="chapter-art" style="--art: url('assets/030/arch_reveal.jpg')" aria-hidden="true"></div>
+      <div class="wrap chapter-grid">
+        <div class="chapter-text">
+          <p class="chapter-num reveal" data-t="cls_kicker"></p>
+          <h2 class="reveal" data-t="cls_title"></h2>
+          <p class="reveal" data-t="cls_p1"></p>
+          <p class="reveal" data-t="cls_p2"></p>
+        </div>
+        <figure class="up-stack reveal">
+          <a href="assets/030/ui_dirpick_hurl_es_720p.jpg" data-lightbox><img src="assets/030/ui_dirpick_hurl_es_720p.jpg" alt="El combate entre salas: elegir hacia dónde lanzar" loading="lazy"></a>
+          <a href="assets/030/ui_levelup.jpg" data-lightbox><img src="assets/030/ui_levelup.jpg" alt="Subida al nivel 9" loading="lazy"></a>
+        </figure>
+      </div>
+      <div class="wrap">
+        <p class="up-whisper reveal" data-t="cls_whisper"></p>
+      </div>
+    </section>
+
+    <!-- 4. Races -->
+    <section class="chapter chapter--flip up-sec" id="razas">
+      <div class="chapter-art" style="--art: url('assets/030/two_on_step.jpg')" aria-hidden="true"></div>
+      <div class="wrap chapter-grid">
+        <div class="chapter-text">
+          <p class="chapter-num reveal" data-t="race_kicker"></p>
+          <h2 class="reveal" data-t="race_title"></h2>
+          <p class="reveal" data-t="race_p1"></p>
+          <p class="reveal" data-t="race_p2"></p>
+        </div>
+        <figure class="up-frame reveal">
+          <a href="assets/030/ui_blood_choice.jpg" data-lightbox><img src="assets/030/ui_blood_choice.jpg" alt="La elección del nivel 9 de un orco" loading="lazy"></a>
+        </figure>
+      </div>
+      <div class="wrap up-seals" role="list">
+        <article class="up-seal reveal" role="listitem">
+          <img src="assets/030/pj_orc_mage_male.jpg" alt="" loading="lazy">
+          <h3 data-t="race_c1_who"></h3><p data-t="race_c1"></p>
+        </article>
+        <article class="up-seal reveal" role="listitem">
+          <img src="assets/030/pj_elf_mage_female.jpg" alt="" loading="lazy">
+          <h3 data-t="race_c2_who"></h3><p data-t="race_c2"></p>
+        </article>
+        <article class="up-seal reveal" role="listitem">
+          <img src="assets/030/pj_orc_rogue_male.jpg" alt="" loading="lazy">
+          <h3 data-t="race_c3_who"></h3><p data-t="race_c3"></p>
+        </article>
+        <article class="up-seal reveal" role="listitem">
+          <img src="assets/030/pj_elf_explorer_female.jpg" alt="" loading="lazy">
+          <h3 data-t="race_c4_who"></h3><p data-t="race_c4"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Portraits -->
+    <section class="chapter up-sec up-art" id="retratos">
+      <div class="wrap chapter-grid">
+        <div class="chapter-text">
+          <p class="chapter-num reveal" data-t="art_kicker"></p>
+          <h2 class="reveal" data-t="art_title"></h2>
+          <p class="reveal" data-t="art_p1"></p>
+          <div class="up-gods reveal">
+            <figure><img src="assets/030/pj_human_warrior_aelis_male.jpg" alt="" loading="lazy"><figcaption><img src="assets/gods/sigil_aelis.png" alt="" width="22" height="22"><span data-t="art_god_a"></span></figcaption></figure>
+            <figure><img src="assets/030/pj_human_warrior_varath_male.jpg" alt="" loading="lazy"><figcaption><img src="assets/gods/sigil_varath.png" alt="" width="22" height="22"><span data-t="art_god_b"></span></figcaption></figure>
+          </div>
+        </div>
+        <div class="up-portraits reveal">
+          <img src="assets/030/pj_human_warrior_female.jpg" alt="" loading="lazy">
+          <img src="assets/030/pj_human_explorer_male.jpg" alt="" loading="lazy">
+          <img src="assets/030/pj_elf_rogue_female.jpg" alt="" loading="lazy">
+          <img src="assets/030/pj_orc_warrior_male.jpg" alt="" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. NPCs -->
+    <section class="chapter up-sec" id="pnj">
+      <div class="chapter-art" style="--art: url('assets/030/crowd.jpg')" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="chapter-text up-narrow">
+          <p class="chapter-num reveal" data-t="npc_kicker"></p>
+          <h2 class="reveal" data-t="npc_title"></h2>
+          <p class="reveal" data-t="npc_p1"></p>
+          <p class="reveal" data-t="npc_p2"></p>
+        </div>
+        <ul class="up-faces reveal" role="list">
+          <li><img src="assets/030/npc_brigida.jpg" alt="" loading="lazy"><span>Brígida</span></li>
+          <li><img src="assets/030/npc_pavel.jpg" alt="" loading="lazy"><span>Pavel</span></li>
+          <li><img src="assets/030/npc_sira.jpg" alt="" loading="lazy"><span>Sira</span></li>
+          <li><img src="assets/030/npc_boro.jpg" alt="" loading="lazy"><span>Boro</span></li>
+          <li><img src="assets/030/npc_duna.jpg" alt="" loading="lazy"><span>Duna</span></li>
+          <li><img src="assets/030/npc_telmo.jpg" alt="" loading="lazy"><span>Telmo</span></li>
+          <li><img src="assets/030/npc_celia.jpg" alt="" loading="lazy"><span>Celia</span></li>
+          <li><img src="assets/030/npc_belda.jpg" alt="" loading="lazy"><span>Belda</span></li>
+          <li><img src="assets/030/npc_elvia_ronce.jpg" alt="" loading="lazy"><span>Elvia</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. The tavern -->
+    <section class="chapter chapter--flip up-sec up-tavern" id="taberna">
+      <div class="wrap chapter-grid">
+        <div class="chapter-text">
+          <p class="chapter-num reveal" data-t="tav_kicker"></p>
+          <h2 class="reveal" data-t="tav_title"></h2>
+          <p class="reveal" data-t="tav_p1"></p>
+          <p class="reveal" data-t="tav_p2"></p>
+        </div>
+        <figure class="up-frame reveal">
+          <a href="assets/030/ui_passed_out.jpg" data-lightbox><img src="assets/030/ui_passed_out.jpg" alt="Dormido en el banco de la taberna" loading="lazy"></a>
+        </figure>
+      </div>
+      <div class="wrap up-games">
+        <figure class="reveal"><a href="assets/030/ui_es_03_aguante.jpg" data-lightbox><img src="assets/030/ui_es_03_aguante.jpg" alt="" loading="lazy"></a><figcaption data-t="tav_g1"></figcaption></figure>
+        <figure class="reveal"><a href="assets/030/ui_es_04_dice.jpg" data-lightbox><img src="assets/030/ui_es_04_dice.jpg" alt="" loading="lazy"></a><figcaption data-t="tav_g2"></figcaption></figure>
+        <figure class="reveal"><a href="assets/030/ui_es_05_twister.jpg" data-lightbox><img src="assets/030/ui_es_05_twister.jpg" alt="" loading="lazy"></a><figcaption data-t="tav_g3"></figcaption></figure>
+      </div>
+      <div class="wrap up-den reveal">
+        <div class="up-den-icons" aria-hidden="true">
+          <img src="assets/030/icon_cards.png" alt="" width="64" height="64">
+          <img src="assets/030/icon_die.png" alt="" width="64" height="64">
+        </div>
+        <p data-t="tav_p3"></p>
+      </div>
+    </section>
+
+    <!-- 8. Law and debt -->
+    <section class="chapter up-sec" id="ley">
+      <div class="chapter-art" style="--art: url('assets/030/gate_shut.jpg')" aria-hidden="true"></div>
+      <div class="wrap chapter-grid">
+        <div class="chapter-text">
+          <p class="chapter-num reveal" data-t="law_kicker"></p>
+          <h2 class="reveal" data-t="law_title"></h2>
+          <p class="reveal" data-t="law_p1"></p>
+          <p class="reveal" data-t="law_p2"></p>
+        </div>
+        <figure class="up-portrait-lg reveal">
+          <img src="assets/030/alcaide.jpg" alt="" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- 9. Secrets -->
+    <section class="up-secrets" id="secretos">
+      <div class="up-secrets-art" aria-hidden="true"></div>
+      <div class="wrap up-secrets-inner">
+        <p class="chapter-num reveal" data-t="sec_kicker"></p>
+        <h2 class="reveal" data-t="sec_title"></h2>
+        <p class="reveal" data-t="sec_p1"></p>
+        <p class="up-whisper reveal" data-t="sec_whisper"></p>
+      </div>
+    </section>
+
+    <!-- 10. And more -->
+    <section class="up-more" id="mas">
+      <div class="wrap">
+        <h2 class="reveal" data-t="more_title"></h2>
+        <ol class="up-more-list" role="list">
+          <li class="reveal" data-t="more_li1"></li>
+          <li class="reveal" data-t="more_li2"></li>
+          <li class="reveal" data-t="more_li3"></li>
+          <li class="reveal" data-t="more_li4"></li>
+          <li class="reveal" data-t="more_li5"></li>
+          <li class="reveal" data-t="more_li6"></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="up-cta">
+      <div class="up-cta-art" aria-hidden="true"></div>
+      <div class="wrap up-cta-inner">
+        <h2 class="reveal" data-t="cta_title"></h2>
+        <div class="up-cta-row reveal">
+          <a class="btn btn-gold" href="https://store.steampowered.com/app/3513750/Modern_Mud/" target="_blank" rel="noopener" data-t="cta_steam"></a>
+          <a class="btn btn-ghost" href="https://discord.gg/dksnfUg3hZ" target="_blank" rel="noopener" data-t="cta_discord"></a>
+          <a class="btn btn-ghost" href="changelog.html" data-t="cta_changelog"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p data-t="footer"></p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de imágenes">
+    <div class="lightbox-backdrop"></div>
+    <button class="lightbox-close" aria-label="Cerrar">&times;</button>
+    <button class="lightbox-nav lightbox-prev" aria-label="Anterior">&#8249;</button>
+    <button class="lightbox-nav lightbox-next" aria-label="Siguiente">&#8250;</button>
+    <div class="lightbox-content">
+      <img class="lightbox-img" id="lightbox-img" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+      <p class="lightbox-counter" id="lightbox-counter"></p>
+    </div>
+  </div>
+
+  <script src="030-text.js"></script>
+  <script src="update.js"></script>
+  <script src="main.js" defer></script>
+</body>
+</html>

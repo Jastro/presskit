@@ -1,0 +1,469 @@
+/* Modern Mud 0.0.3.0 update page. Builds on style.css: the same ink, gold
+   and engraved type, the game's pixel art as scenery. */
+
+/* ---------- Hero ---------- */
+.up-hero { min-height: 100dvh; place-items: end center; text-align: left; }
+.up-hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background: url('assets/030/gate_towers.jpg') 50% 40% / cover no-repeat;
+  image-rendering: pixelated;
+  animation: hero-settle 2.4s var(--ease-out) both;
+  transform: scale(1.06);
+}
+.up-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(12, 10, 11, 0.6) 0%, rgba(12, 10, 11, 0) 26%, rgba(12, 10, 11, 0.15) 48%, rgba(12, 10, 11, 0.88) 78%, var(--ink) 100%),
+    linear-gradient(90deg, rgba(12, 10, 11, 0.55) 0%, rgba(12, 10, 11, 0) 60%);
+}
+.up-hero-inner { padding: 6rem 0 4.5rem; position: relative; }
+.up-langs {
+  position: absolute;
+  top: 1.4rem;
+  right: 0;
+  display: flex;
+  gap: 0.25rem;
+}
+.up-langs button {
+  font: 600 0.72rem/1 var(--font-display);
+  letter-spacing: 0.12em;
+  color: var(--bone-dim);
+  background: rgba(12, 10, 11, 0.55);
+  border: 1px solid rgba(232, 220, 196, 0.2);
+  padding: 0.55rem 0.6rem;
+  min-width: 44px;
+  min-height: 36px;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+.up-langs button:hover { color: var(--gold-pale); border-color: var(--gold); }
+.up-langs button[aria-pressed="true"] { color: var(--ink); background: var(--gold); border-color: var(--gold); }
+
+.up-kicker { margin-bottom: 0.6rem; }
+.up-title {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: clamp(3.2rem, 10vw, 8.6rem);
+  line-height: 0.92;
+  color: var(--bone);
+  text-shadow: 0 4px 0 rgba(12, 10, 11, 0.6), 0 18px 40px rgba(12, 10, 11, 0.85);
+}
+.up-lead {
+  max-width: 44ch;
+  margin: 1.3rem 0 2.6rem;
+  font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+  font-style: italic;
+  color: var(--bone);
+  text-shadow: 0 2px 12px rgba(12, 10, 11, 0.95);
+}
+.up-stats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(12, 10, 11, 0.55);
+  backdrop-filter: blur(6px);
+}
+.up-stats li {
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.up-stats li + li { border-left: 1px solid var(--line); }
+.up-stats strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1;
+  color: var(--gold);
+  font-variant-numeric: lining-nums;
+}
+.up-stats span {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+
+/* ---------- Shared bits ---------- */
+.up-sec { padding-block: clamp(4.5rem, 9vw, 7.5rem); }
+.up-sec h2 { max-width: 18ch; }
+.up-narrow { max-width: 62ch; }
+.up-narrow p + p { margin-top: 1.1rem; }
+
+kbd {
+  font: 600 0.8em/1 var(--font-display);
+  display: inline-block;
+  padding: 0.25em 0.5em 0.3em;
+  border: 1px solid rgba(201, 164, 92, 0.55);
+  border-bottom-width: 3px;
+  border-radius: 4px;
+  background: var(--ink-3);
+  color: var(--gold-pale);
+  letter-spacing: 0.04em;
+  vertical-align: 0.08em;
+}
+
+.up-ticks { list-style: none; margin-top: 1.8rem; display: grid; gap: 0.55rem; }
+.up-ticks li {
+  position: relative;
+  padding-left: 1.6rem;
+  color: var(--bone);
+}
+.up-ticks li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.62em;
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.up-whisper {
+  margin: clamp(3rem, 6vw, 4.5rem) auto 0;
+  max-width: 60ch;
+  text-align: center;
+  font-style: italic;
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  color: var(--gold-pale);
+}
+.up-whisper::before,
+.up-whisper::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 1px;
+  margin: 0 auto 1.4rem;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.up-whisper::after { margin: 1.4rem auto 0; }
+
+/* Pixel art and screenshots in a thin gold frame. */
+.up-frame a,
+.up-strip a,
+.up-wide a,
+.up-games a,
+.up-stack a,
+.up-map a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.95);
+}
+.up-frame img,
+.up-strip img,
+.up-wide img,
+.up-games img,
+.up-map img { width: 100%; transition: transform 500ms var(--ease-out); }
+.up-strip img, .up-map img, .up-portraits img, .up-faces img, .up-seal img, .up-gods img, .up-portrait-lg img { image-rendering: pixelated; }
+
+.up-stack { position: relative; padding-bottom: 22%; }
+.up-stack a { width: 82%; position: relative; }
+.up-stack a img { width: 100%; }
+.up-stack a:last-child { position: absolute; right: 0; bottom: 0; width: 42%; }
+
+/* ---------- 1. Island ---------- */
+.up-map { justify-self: center; width: min(440px, 100%); }
+.up-map a { border-radius: 50%; aspect-ratio: 1; border-color: rgba(201, 164, 92, 0.35); }
+.up-map img { height: 100%; object-fit: cover; transform: scale(1.12); }
+.up-strip {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.up-strip img { aspect-ratio: 3 / 2; object-fit: cover; }
+
+/* ---------- 2. Interface ---------- */
+.up-ui { background: linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 50%, var(--ink) 100%); }
+.up-themes { display: grid; gap: 0.9rem; }
+.up-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--ink-2);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.95);
+}
+.up-screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+.up-screen img.is-on { opacity: 1; }
+.up-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.up-tabs button {
+  flex: 1 1 auto;
+  font: 600 0.78rem/1 var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  background: var(--ink-3);
+  border: 1px solid var(--line);
+  padding: 0.85rem 0.9rem;
+  min-height: 44px;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease, transform 160ms var(--ease-out);
+}
+.up-tabs button:active { transform: scale(0.97); }
+.up-tabs button[aria-pressed="true"] { color: var(--ink); background: var(--gold); border-color: var(--gold); }
+.up-wide { margin-top: clamp(3rem, 6vw, 4.5rem); position: relative; }
+.up-keys {
+  position: absolute;
+  left: 50%;
+  bottom: -1.3rem;
+  transform: translateX(-50%);
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  font-size: 1.3rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---------- 4. Races ---------- */
+.up-seals {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+.up-seal {
+  background: var(--bg-card);
+  border: 1px solid var(--border-stone);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 200ms ease, transform 200ms var(--ease-out);
+}
+.up-seal img { aspect-ratio: 1; object-fit: cover; width: 100%; border-bottom: 1px solid var(--border-stone); }
+.up-seal h3 { margin: 1.1rem 1.2rem 0.4rem; }
+.up-seal p { margin: 0 1.2rem 1.3rem; font-size: 1.05rem; color: var(--bone-dim); line-height: 1.5; }
+.up-seal em { color: var(--bone); font-style: italic; }
+
+/* ---------- 5. Portraits ---------- */
+.up-art { background: radial-gradient(ellipse 60% 60% at 75% 50%, #1b1516 0%, var(--ink) 70%); }
+.up-portraits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.up-portraits img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  transition: transform 500ms var(--ease-out);
+}
+.up-portraits img:nth-child(even) { transform: translateY(2.2rem); }
+.up-gods {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 170px));
+  gap: 0.8rem;
+}
+.up-gods figure > img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--line); }
+.up-gods figcaption img { width: 22px; height: 22px; flex: none; image-rendering: pixelated; }
+.up-gods figcaption span { white-space: nowrap; }
+.up-gods figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+  font: 600 0.78rem/1.2 var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-pale);
+}
+
+/* ---------- 6. NPCs ---------- */
+.up-faces {
+  list-style: none;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.up-faces li { display: flex; flex-direction: column; gap: 0.45rem; }
+.up-faces img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  filter: saturate(0.85);
+  transition: filter 200ms ease, transform 300ms var(--ease-out), border-color 200ms ease;
+}
+.up-faces span {
+  font: 600 0.72rem/1.2 var(--font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  text-align: center;
+}
+
+/* ---------- 7. Tavern ---------- */
+.up-tavern { background: linear-gradient(180deg, var(--ink) 0%, #170f0b 55%, var(--ink) 100%); }
+.up-games {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.up-games img { aspect-ratio: 16 / 10; object-fit: cover; object-position: 0 0; }
+.up-games figcaption {
+  margin-top: 0.7rem;
+  font: 600 0.8rem/1.2 var(--font-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-pale);
+}
+.up-den {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: center;
+  padding: 1.8rem 2rem;
+  border: 1px solid rgba(138, 20, 20, 0.55);
+  background: linear-gradient(120deg, rgba(138, 20, 20, 0.16), rgba(12, 10, 11, 0) 70%);
+}
+.up-den p { color: var(--bone); max-width: 70ch; }
+.up-den-icons { display: flex; gap: 0.4rem; }
+.up-den-icons img { width: 56px; height: 56px; image-rendering: pixelated; }
+
+/* ---------- 8. Law ---------- */
+.up-portrait-lg { justify-self: center; width: min(380px, 100%); }
+.up-portrait-lg img {
+  width: 100%;
+  border: 1px solid var(--line);
+  box-shadow: 0 40px 80px -24px rgba(0, 0, 0, 0.95);
+}
+
+/* ---------- 9. Secrets ---------- */
+.up-secrets {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(7rem, 16vw, 12rem) 0;
+  text-align: center;
+}
+.up-secrets-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 55% 60% at 50% 50%, rgba(12, 10, 11, 0.45), var(--ink) 85%),
+    url('assets/030/under_gate.jpg') center / cover no-repeat;
+  image-rendering: pixelated;
+}
+.up-secrets-inner { max-width: 720px; }
+.up-secrets h2 { font-size: clamp(2.6rem, 6vw, 4.8rem); margin-inline: auto; }
+.up-secrets .chapter-num { justify-content: center; }
+.up-secrets .chapter-num::after { display: none; }
+.up-secrets p:not(.chapter-num):not(.up-whisper) { color: var(--bone); max-width: 52ch; margin-inline: auto; }
+
+/* ---------- 10. More ---------- */
+.up-more { padding: clamp(4.5rem, 9vw, 7rem) 0; }
+.up-more-list {
+  list-style: none;
+  counter-reset: more;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.up-more-list li {
+  counter-increment: more;
+  background: var(--ink);
+  padding: 1.6rem 1.5rem 1.8rem;
+  color: var(--bone-dim);
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
+.up-more-list li::before {
+  content: counter(more, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.7rem;
+  font: 700 0.85rem/1 var(--font-display);
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+
+/* ---------- Close ---------- */
+.up-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(6rem, 13vw, 10rem) 0;
+  text-align: center;
+}
+.up-cta-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, var(--ink) 0%, rgba(12, 10, 11, 0.55) 40%, rgba(12, 10, 11, 0.7) 100%),
+    url('assets/030/galley_enter.jpg') center 60% / cover no-repeat;
+  image-rendering: pixelated;
+}
+.up-cta h2 { margin-inline: auto; }
+.up-cta-row { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; }
+
+/* ---------- Hovers (mouse only) ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .up-frame a:hover img,
+  .up-strip a:hover img,
+  .up-wide a:hover img,
+  .up-games a:hover img,
+  .up-map a:hover img { transform: scale(1.03); }
+  .up-map a:hover img { transform: scale(1.15); }
+  .up-strip a:hover, .up-games a:hover, .up-frame a:hover, .up-wide a:hover { border-color: var(--gold); }
+  .up-seal:hover { border-color: var(--gold-deep); transform: translateY(-2px); }
+  .up-faces li:hover img { filter: none; border-color: var(--gold); transform: translateY(-2px); }
+  .up-tabs button:not([aria-pressed="true"]):hover { color: var(--gold-pale); border-color: var(--gold); }
+}
+
+/* ---------- Narrow screens ---------- */
+@media (max-width: 980px) {
+  .up-seals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .up-faces { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .up-more-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .up-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .up-stats li:nth-child(3) { border-left: 0; }
+  .up-stats li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .up-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .up-games { grid-template-columns: 1fr; }
+  .up-portraits img:nth-child(even) { transform: none; }
+  .up-stack { padding-bottom: 0; }
+  .up-stack a { width: 100%; }
+  .up-stack a:last-child { position: static; width: 100%; margin-top: 0.8rem; }
+}
+@media (max-width: 600px) {
+  .up-hero-inner { padding-top: 5.5rem; }
+  .up-langs { position: static; flex-wrap: wrap; margin-bottom: 2rem; }
+  .up-faces { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .up-seals, .up-more-list { grid-template-columns: 1fr; }
+  .up-den { grid-template-columns: 1fr; padding: 1.4rem; }
+  .up-cta-row .btn { width: 100%; justify-content: center; }
+  .up-gods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .up-hero-art { animation: none; }
+  .up-screen img { transition: none; }
+}
